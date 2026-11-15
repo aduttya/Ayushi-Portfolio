@@ -1,5 +1,6 @@
-_site/
-.jekyll-cache/
-vendor/
-.bundle/
-Gemfile.lock
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local

@@ -168,8 +168,9 @@ em { color: var(--color-rose-dark); font-style: italic; }
   border-bottom-color: var(--color-border);
 }
 .nav--menu-open {
-  backdrop-filter: none;
+  /* Prefixed first: the CSS minifier drops an unprefixed declaration followed by its prefixed twin. */
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   background: var(--color-bg);
 }
 
