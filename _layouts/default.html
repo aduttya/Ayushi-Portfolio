@@ -6,9 +6,12 @@
   <title>{% if page.title %}{{ page.title }} — {% endif %}Ayesa Dream Couture</title>
   <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}Where Nature Blooms into Fairytale Dreams{% endif %}" />
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}" />
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48" />
+  <link rel="icon" type="image/png" href="{{ '/assets/images/design/favicon.png' | relative_url }}" />
+  <link rel="apple-touch-icon" href="{{ '/assets/images/design/apple-touch-icon.png' | relative_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}" />
 </head>
 <body>
@@ -16,5 +19,6 @@
   <main>{{ content }}</main>
   {% include footer.html %}
   <script src="{{ '/main.js' | relative_url }}"></script>
+  {% if page.url == '/custom-order/' %}<script src="{{ '/js/order.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>

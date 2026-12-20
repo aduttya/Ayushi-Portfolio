@@ -10,7 +10,7 @@ permalink: /collections/
 
     <div class="section__header reveal">
       <span class="label">Collections</span>
-      <h1 style="font-style:italic;">Dreams Made Wearable</h1>
+      <h1>Dreams Made Wearable</h1>
       <p>Each collection is a chapter in an ongoing story of fantasy, nature, and feminine elegance.</p>
     </div>
 
@@ -19,7 +19,7 @@ permalink: /collections/
       <!-- Corset Sets -->
       <button class="coll-card reveal" data-modal="modal-coll-corset">
         <div class="coll-card__image">
-          <img src="/assets/images/collections/corset-sets.jpeg" alt="Corset Tops">
+          <img src="{{ '/assets/images/collections/corset-sets.jpeg' | relative_url }}" alt="Corset Tops">
         </div>
         <span class="label">Collection 01</span>
         <h3>Corset Tops</h3>
@@ -41,7 +41,7 @@ permalink: /collections/
       <!-- Seasonal Collections -->
       <button class="coll-card reveal" data-modal="modal-coll-seasonal" data-delay="300">
         <div class="coll-card__image">
-          <img src="/assets/images/collections/corset-sets-2.jpeg" alt="Seasonal Collections">
+          <img src="{{ '/assets/images/collections/corset-sets-2.jpeg' | relative_url }}" alt="Seasonal Collections">
         </div>
         <span class="label">Collection 03</span>
         <h3>Seasonal Collections</h3>
@@ -60,7 +60,7 @@ permalink: /collections/
     <button class="product-modal__close" aria-label="Close">&times;</button>
     <div class="coll-modal__layout">
       <div class="coll-modal__img">
-        <img src="/assets/images/collections/corset-sets.jpeg" alt="Corset Tops">
+        <img src="{{ '/assets/images/collections/corset-sets.jpeg' | relative_url }}" alt="Corset Tops">
       </div>
       <div class="coll-modal__details">
         <span class="label">Collection 01</span>
@@ -73,8 +73,8 @@ permalink: /collections/
           <div><span class="coll-modal__key">Dispatch</span><span class="coll-modal__val">4–8 weeks &middot; Express on request</span></div>
         </div>
         <div class="coll-modal__actions">
-          <a href="/shop/" class="btn btn--filled">View in Shop</a>
-          <a href="/custom-order/" class="btn">Order Custom</a>
+          <a href="{{ '/shop/' | relative_url }}" class="btn btn--filled">View in Shop</a>
+          <a href="{{ '/custom-order/' | relative_url }}" class="btn">Order Custom</a>
         </div>
       </div>
     </div>
@@ -100,7 +100,7 @@ permalink: /collections/
           <div><span class="coll-modal__key">Dispatch</span><span class="coll-modal__val">8–14 weeks depending on design</span></div>
         </div>
         <div class="coll-modal__actions">
-          <a href="/custom-order/" class="btn btn--filled">Start Your Gown</a>
+          <a href="{{ '/custom-order/' | relative_url }}" class="btn btn--filled">Start Your Gown</a>
         </div>
       </div>
     </div>
@@ -113,7 +113,7 @@ permalink: /collections/
     <button class="product-modal__close" aria-label="Close">&times;</button>
     <div class="coll-modal__layout">
       <div class="coll-modal__img">
-        <img src="/assets/images/collections/corset-sets-2.jpeg" alt="Seasonal Collections">
+        <img src="{{ '/assets/images/collections/corset-sets-2.jpeg' | relative_url }}" alt="Seasonal Collections">
       </div>
       <div class="coll-modal__details">
         <span class="label">Collection 03</span>
@@ -126,7 +126,7 @@ permalink: /collections/
           <div><span class="coll-modal__key">Drops</span><span class="coll-modal__val">Announced via Instagram</span></div>
         </div>
         <div class="coll-modal__actions">
-          <a href="/custom-order/" class="btn btn--filled">Order Custom</a>
+          <a href="{{ '/custom-order/' | relative_url }}" class="btn btn--filled">Order Custom</a>
         </div>
       </div>
     </div>
@@ -138,6 +138,6 @@ permalink: /collections/
     <span class="label reveal">Don't See What You Imagined?</span>
     <h2 class="reveal" data-delay="100">Create Something Entirely Yours</h2>
     <p class="reveal" data-delay="200">Every dream outfit begins with a conversation.</p>
-    <a href="/custom-order/" class="btn btn--filled reveal" data-delay="300">Start Your Custom Order</a>
+    <a href="{{ '/custom-order/' | relative_url }}" class="btn btn--filled reveal" data-delay="300">Start Your Custom Order</a>
   </div>
 </section>

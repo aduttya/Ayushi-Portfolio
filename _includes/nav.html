@@ -1,18 +1,21 @@
-<nav class="nav" id="nav">
-  <a class="nav__logo" href="{{ '/' | relative_url }}">Ayesa Dream Couture</a>
-
-  <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-
-  <ul class="nav__links">
-    <li><a href="{{ '/' | relative_url }}">Home</a></li>
-    <li><a href="{{ '/story/' | relative_url }}">Our Story</a></li>
-    <li><a href="{{ '/collections/' | relative_url }}">Collections</a></li>
-    <li><a href="{{ '/experience/' | relative_url }}">Experience</a></li>
-    <li><a href="{{ '/process/' | relative_url }}">Process</a></li>
-    <li><a href="{{ '/shop/' | relative_url }}">Shop</a></li>
-    <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
-    <li><a href="{{ '/custom-order/' | relative_url }}" class="nav__cta">Custom Order</a></li>
-  </ul>
-</nav>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/design/logo.png' | relative_url }}" alt="Ayesa Dream Couture"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}#dream">Our dream</a>
+      <a href="{{ '/' | relative_url }}#stories">Stories</a>
+      <a href="{{ '/' | relative_url }}#couture">Couture</a>
+      <a href="{{ '/' | relative_url }}#designer">Designer</a>
+      <a href="{{ '/' | relative_url }}#process">Process</a>
+      <a href="{{ '/' | relative_url }}#bespoke">Bespoke</a>
+      <a href="{{ '/' | relative_url }}#experience">Experience</a>
+      <a href="{{ '/' | relative_url }}#contact">Contact</a>
+      <a class="site-nav__extra" href="{{ '/' | relative_url }}#faq">Questions</a>
+      <a class="site-nav__extra btn-solid" href="{{ '/custom-order/' | relative_url }}">Start your dream dress</a>
+    </nav>
+    <a class="btn-solid site-cta" href="{{ '/custom-order/' | relative_url }}">Start your dress</a>
+    <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 9H24M2 17H24"></path></svg>
+    </button>
+  </div>
+</header>

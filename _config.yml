@@ -1,7 +1,6 @@
 title: Ayesa Dream Couture
 description: Where Nature Blooms into Fairytale Dreams
 url: "https://www.ayesadreamcouture.com"
-baseurl: ""
 
 markdown: kramdown
 kramdown:
@@ -11,3 +10,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
+  - Rose-Framed Fairytale Castle at Sunrise.png
+  - Twilight Rose Garden with Moonlit Castle.png

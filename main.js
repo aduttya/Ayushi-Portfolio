@@ -10,32 +10,52 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 revealEls.forEach(el => revealObserver.observe(el));
 
-// --- Nav Scroll State ---
-const nav = document.getElementById('nav');
-if (nav) {
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('nav--scrolled', window.scrollY > 40);
-  }, { passive: true });
+// --- Mobile menu ---
+const burger = document.querySelector('.burger');
+const menu = document.getElementById('site-nav');
+if (burger && menu) {
+  const setMenu = open => {
+    menu.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 }
 
-// --- Mobile Nav Toggle ---
-const toggle = document.querySelector('.nav__toggle');
-const links  = document.querySelector('.nav__links');
-if (toggle && links) {
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    links.classList.toggle('is-open', !open);
-    nav.classList.toggle('nav--menu-open', !open);
-    document.body.style.overflow = open ? '' : 'hidden';
+// --- Pause / play hero motion ---
+const motion = document.querySelector('[data-motion]');
+if (motion) {
+  motion.addEventListener('click', () => {
+    const paused = motion.closest('.hero').classList.toggle('is-paused');
+    motion.textContent = paused ? 'Play motion' : 'Pause motion';
   });
+}
 
-  links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      toggle.setAttribute('aria-expanded', 'false');
-      links.classList.remove('is-open');
-      nav.classList.remove('nav--menu-open');
-      document.body.style.overflow = '';
+// --- Describe the chosen piece in a sentence ---
+const joinList = t => t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0];
+const describe = ({ create, shape, shade, trim }) => {
+  const top = create === 'Corset top';
+  const form = top || !shape ? '' : shape === 'Custom' ? 'a custom silhouette'
+    : (shape === 'A-line' ? 'an A-line' : 'a ' + shape.toLowerCase()) + ' silhouette';
+  const look = trim.filter(x => x !== 'Minimal' && x !== 'Heavy couture').map(x => x === '3D flowers' ? x : x.toLowerCase());
+  let out = 'A ' + create.toLowerCase();
+  if (form) out += ' with ' + form;
+  if (shade) out += (form ? ',' : '') + ' in ' + shade;
+  if (look.length) out += ', finished with ' + joinList(look);
+  if (trim.includes('Minimal') && !trim.includes('Heavy couture')) out += ', kept minimal';
+  if (trim.includes('Heavy couture') && !trim.includes('Minimal')) out += ', in full heavy couture';
+  return out + '.';
+};
+
+// --- Home page bespoke chooser ---
+const bespoke = document.querySelector('[data-bespoke]');
+if (bespoke) {
+  const one = name => (bespoke.querySelector(`input[name="${name}"]:checked`) || {}).value;
+  bespoke.addEventListener('change', () => {
+    bespoke.querySelector('[data-brief]').textContent = describe({
+      create: one('create'), shape: one('shape'),
+      trim: [...bespoke.querySelectorAll('input[name="trim"]:checked')].map(i => i.value)
     });
   });
 }
@@ -64,17 +84,6 @@ document.querySelectorAll('.product-sizes__grid').forEach(grid => {
       grid.querySelectorAll('.size-box').forEach(b => b.classList.remove('active'));
       box.classList.add('active');
     });
-  });
-});
-
-// --- Featured Collection Tabs ---
-document.querySelectorAll('.fc-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    const parent = tab.closest('.feat-collections');
-    parent.querySelectorAll('.fc-tab').forEach(t => t.classList.remove('is-active'));
-    parent.querySelectorAll('.fc-panel').forEach(p => p.classList.remove('is-active'));
-    tab.classList.add('is-active');
-    parent.querySelector('#fc-' + tab.dataset.tab).classList.add('is-active');
   });
 });
 
